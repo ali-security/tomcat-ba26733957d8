@@ -384,12 +384,18 @@ public class TestSsl extends TomcatBaseTest {
                 doSniRequest("something", "foobar"));
         Assert.assertEquals(HttpServletResponse.SC_BAD_REQUEST,
                 doSniRequest("something", "FOOBAR"));
+        Assert.assertEquals(HttpServletResponse.SC_BAD_REQUEST,
+                doSniRequest("something", "foobar."));
+        Assert.assertEquals(HttpServletResponse.SC_BAD_REQUEST,
+                doSniRequest("something", "FooBar."));
 
         // SNI and the protocol host name use the same config
         Assert.assertEquals(HttpServletResponse.SC_OK,
                 doSniRequest("foobar", "foobar"));
         Assert.assertEquals(HttpServletResponse.SC_OK,
                 doSniRequest("foobar", "FOOBAR"));
+        Assert.assertEquals(HttpServletResponse.SC_OK,
+                doSniRequest("foobar", "foobar."));
         Assert.assertEquals(HttpServletResponse.SC_OK,
                 doSniRequest("something", "localhost"));
     }
