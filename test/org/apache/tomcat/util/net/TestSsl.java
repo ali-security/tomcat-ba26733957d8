@@ -382,10 +382,14 @@ public class TestSsl extends TomcatBaseTest {
         // SNI uses the default config, the protocol host name uses the foobar config
         Assert.assertEquals(HttpServletResponse.SC_BAD_REQUEST,
                 doSniRequest("something", "foobar"));
+        Assert.assertEquals(HttpServletResponse.SC_BAD_REQUEST,
+                doSniRequest("something", "FOOBAR"));
 
         // SNI and the protocol host name use the same config
         Assert.assertEquals(HttpServletResponse.SC_OK,
                 doSniRequest("foobar", "foobar"));
+        Assert.assertEquals(HttpServletResponse.SC_OK,
+                doSniRequest("foobar", "FOOBAR"));
         Assert.assertEquals(HttpServletResponse.SC_OK,
                 doSniRequest("something", "localhost"));
     }
